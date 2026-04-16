@@ -1,22 +1,22 @@
-// sw.js - Service Worker para Dayi'Nails
+// sw.js - Service Worker para Yania Nails
 
-const CACHE_NAME = 'dayi-nails-v1';
+const CACHE_NAME = 'yanianails-v1';
 const urlsToCache = [
-  '/dayinails/',
-  '/dayinails/index.html',
-  '/dayinails/admin.html',
-  '/dayinails/admin-login.html',
-  '/dayinails/setup-wizard.html',
-  '/dayinails/editar-negocio.html',
-  '/dayinails/manifest.json',
-  '/dayinails/icons/icon-72x72.png',
-  '/dayinails/icons/icon-96x96.png',
-  '/dayinails/icons/icon-128x128.png',
-  '/dayinails/icons/icon-144x144.png',
-  '/dayinails/icons/icon-152x152.png',
-  '/dayinails/icons/icon-192x192.png',
-  '/dayinails/icons/icon-384x384.png',
-  '/dayinails/icons/icon-512x512.png'
+  '/yanianails/',
+  '/yanianails/index.html',
+  '/yanianails/admin.html',
+  '/yanianails/admin-login.html',
+  '/yanianails/setup-wizard.html',
+  '/yanianails/editar-negocio.html',
+  '/yanianails/manifest.json',
+  '/yanianails/icons/icon-72x72.png',
+  '/yanianails/icons/icon-96x96.png',
+  '/yanianails/icons/icon-128x128.png',
+  '/yanianails/icons/icon-144x144.png',
+  '/yanianails/icons/icon-152x152.png',
+  '/yanianails/icons/icon-192x192.png',
+  '/yanianails/icons/icon-384x384.png',
+  '/yanianails/icons/icon-512x512.png'
 ];
 
 // ============================================
@@ -108,7 +108,7 @@ self.addEventListener('fetch', event => {
           }
           // Si no hay cache y es imagen, devolver icon por defecto
           if (event.request.url.match(/\.(jpg|jpeg|png|gif|svg|webp)$/)) {
-            return caches.match('/dayinails/icons/icon-192x192.png');
+            return caches.match('/yanianails/icons/icon-192x192.png');
           }
           return new Response('Error de red', { status: 408 });
         });
@@ -138,6 +138,6 @@ self.addEventListener('message', event => {
   }
 });
 
-console.log('✅ Service Worker configurado para Dayi\'Nails');
+console.log('✅ Service Worker configurado para Yania Nails');
 console.log('📦 Cache:', CACHE_NAME);
 console.log('📄 Archivos a cachear:', urlsToCache.length);
